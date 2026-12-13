@@ -64,3 +64,13 @@ src/
   hooks/       useAsync, form, tema, pesan login
   lib/         validasi, format rupiah, judul halaman, tema
   pages/       halaman per rute
+
+## Catatan masalah
+
+- **Produk kosong di Vercel.** Build di Vercel tidak punya file `.env`, jadi
+  `VITE_API_BASE_URL` kosong dan permintaan jatuh ke `/api` milik domain
+  Vercel sendiri. Perbaikannya: URL API ditetapkan di `.env.production` dan
+  variabelnya juga diisi di pengaturan Environment Variables Vercel.
+- **Membuka `/produk` di Vercel dapat 404.** React Router memakai history
+  mode, jadi server harus mengembalikan `index.html` untuk semua rute.
+  Sudah ditangani lewat rewrite di `vercel.json`.
