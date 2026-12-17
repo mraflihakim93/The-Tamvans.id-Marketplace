@@ -6,7 +6,7 @@ berat karena memuat 20 kartu dan 20 gambar produk.
 - Data & identitas sesi sama untuk semua run: data dari `https://fakestoreapi.com`,
   sesi tanpa login (localStorage kosong), tema terang, route `/produk`.
 - Commit awal: `c4be3bd` (sebelum perbaikan)
-- Commit akhir: `7fd5f50` (`audit: rendam konten produk ke HTML build dan perbaiki SEO dasar`)
+- Commit akhir: `34d56c9` (`7fd5f50` berisi perubahan kode, `34d56c9` berisi laporan ini)
 
 ## 1. Kondisi awal
 
