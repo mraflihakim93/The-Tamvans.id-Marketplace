@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { categoriesOf, listProducts } from '../api/products'
+import { categoriesOf } from '../api/products'
+import { preloadProducts } from '../api/bootstrap'
 import ProductCard from '../components/ProductCard'
 import { useAsync } from '../hooks/useAsync'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
@@ -87,7 +88,7 @@ function recommend(products, base, q, limit = 6) {
 export default function Products() {
   useDocumentTitle('Semua Produk')
   const [params, setParams] = useSearchParams()
-  const { data, loading, error, reload } = useAsync(listProducts, [])
+  const { data, loading, error, reload } = useAsync(preloadProducts)
 
   const [query, setQuery] = useState(params.get('q') ?? '')
   const [sort, setSort] = useState('newest')
@@ -163,7 +164,7 @@ export default function Products() {
               {suggestions.map(({ product, reason }) => (
                 <li key={product.id}>
                   <Link to={`/produk/${product.id}`} className="suggest-item">
-                    <img src={product.image} alt="" />
+                    <img src={product.image} alt="" width="38" height="38" loading="lazy" />
                     <span className="suggest-text">
                       <strong>{product.title}</strong>
                       <small>

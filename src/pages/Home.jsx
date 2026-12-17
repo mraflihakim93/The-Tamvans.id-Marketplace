@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import { listProducts } from '../api/products'
 import ProductCard from '../components/ProductCard'
 import { useAsync } from '../hooks/useAsync'
+import { preloadProducts } from '../api/bootstrap'
 import { useAuth } from '../auth/useAuth'
 import { displayName, ROLES } from '../auth/roles'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
@@ -22,7 +22,7 @@ export default function Home() {
   useDocumentTitle('Beranda')
   const { session, role } = useAuth()
   const greetingName = session ? displayName(session) : null
-  const { data, error } = useAsync(listProducts)
+  const { data, error } = useAsync(preloadProducts)
   const products = data ?? []
 
   const pilihan = [...products].filter((p) => p.rating).sort((a, b) => b.rating.rate - a.rating.rate).slice(0, 4)

@@ -1,11 +1,18 @@
 import { Link } from 'react-router-dom'
 import { rupiah } from '../lib/format'
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, priority = false }) {
   return (
     <Link to={`/produk/${product.id}`} className="product-card">
       <div className="product-thumb">
-        <img src={product.image} alt={product.title} loading="lazy" />
+        <img
+          src={product.image}
+          alt={product.title}
+          width="335"
+          height="251"
+          loading={priority ? 'eager' : undefined}
+          fetchPriority={priority ? 'high' : 'auto'}
+        />
         {product.__new && <span className="badge badge-new">Baru ditambah</span>}
       </div>
       <div className="product-info">
