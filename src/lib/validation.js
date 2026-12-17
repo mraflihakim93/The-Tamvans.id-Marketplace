@@ -1,11 +1,10 @@
-// Validasi dasar form. Tiap fungsi balikin objek { field: pesanError }.
-// Kosong berarti lolos.
+// Validasi dasar form. Tiap fungsi mengembalikan { field: pesanError }.
 
 const isBlank = (v) => !v || !String(v).trim()
 
 export function validateLogin({ username, password }) {
   const errors = {}
-  // Mode tamu (belum login) tidak memakai form ini, jadi cukup validasi akun.
+  // Divalidasi hanya saat pengguna mengisi salah satu kolom.
   if (isBlank(username) && isBlank(password)) return errors
 
   if (isBlank(username)) errors.username = 'Username wajib diisi untuk masuk sebagai User.'
@@ -36,7 +35,7 @@ export function validateUserForm({ fullName, email, username, password, phone },
   }
 
   if (!isBlank(phone) && !/^[0-9()+\-\s]{7,25}$/.test(phone.trim())) {
-    errors.phone = 'Nomor telepon cuma boleh angka dan simbol + - ( ).'
+    errors.phone = 'Nomor telepon hanya boleh berisi angka dan simbol + - ( ).'
   }
 
   return errors

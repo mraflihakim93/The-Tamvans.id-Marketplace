@@ -16,7 +16,7 @@ export default class ErrorBoundary extends Component {
       return (
         <div className="crash">
           <h1>Ada yang rusak di sini</h1>
-          <p>Jangan panik, ini cuma tampilan. Coba muat ulang halamannya.</p>
+          <p>Tampilan gagal dimuat. Silakan muat ulang halaman ini.</p>
           <button className="btn btn-primary" onClick={() => window.location.reload()}>
             Muat ulang
           </button>

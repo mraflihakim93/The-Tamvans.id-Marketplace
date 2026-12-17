@@ -23,7 +23,7 @@ function persistSession(session) {
     if (session) localStorage.setItem(storageKey, JSON.stringify(session))
     else localStorage.removeItem(storageKey)
   } catch {
-    // gagal simpan jangan bikin app crash, sesi tetap jalan di memori
+    // kasus storage penuh diabaikan; sesi tetap jalan di memori
   }
 }
 

@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 // Menyisipkan konten produk awal ke dist/index.html setelah build.
-// Tanpa ini, halaman cuma berisi div kosong dan semua konten utama baru
+// Tanpa ini, halaman hanya berisi div kosong dan seluruh konten baru
 // muncul setelah JS selesai jalan dan fetch produk selesai.
 
 const url = process.env.VITE_API_BASE_URL || 'https://fakestoreapi.com'

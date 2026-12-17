@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 // Pemuat data sederhana: loading / data / error, plus fungsi reload.
-// `fn` dianggap stabil per render pemanggil, jadi jangan diubah-ubah tiap render.
+// `fn` dibaca lewat ref, jadi tidak perlu stabil antar render.
 export function useAsync(fn) {
   const fnRef = useRef(fn)
   fnRef.current = fn

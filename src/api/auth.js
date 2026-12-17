@@ -55,7 +55,7 @@ export async function login({ username, password, role }) {
     )
     if (match) user = match
   } catch {
-    // gagal ambil profil jangan sampai batalin login
+    // profil opsional; kalau gagal, login tetap dilanjutkan
   }
 
   return { token: data.token, role: actualRole, user }

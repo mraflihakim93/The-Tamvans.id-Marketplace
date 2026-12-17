@@ -4,8 +4,7 @@ const formatter = new Intl.NumberFormat('id-ID', {
   maximumFractionDigits: 0,
 })
 
-// Harga di API itu dolar. Biar kerasa lokal, kita tampilkan dalam rupiah
-// pakai kurs kira-kira, cukup buat demo.
+// Harga dari API dalam dolar, ditampilkan dalam rupiah memakai kurs tetap.
 const usdToIdr = 16000
 
 export function rupiah(value) {

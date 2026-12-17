@@ -41,8 +41,7 @@ export default function ProductDetail() {
   }
 
   const handleAdd = () => {
-    // Belanja butuh akun. Pembeli diarahkan ke halaman login
-    // dan dikembalikan ke produk ini setelah masuk sebagai Pembeli.
+    // Tanpa akun, arahkan ke login; setelah masuk kembali ke produk ini.
     if (mustLoginToBuy) {
       toast.info('Silakan masuk sebagai Pembeli untuk berbelanja.')
       navigate('/login', {

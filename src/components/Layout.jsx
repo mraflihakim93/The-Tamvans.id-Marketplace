@@ -14,7 +14,7 @@ export default function Layout() {
   const navigate = useNavigate()
 
   const handleLogout = () => {
-    // Delay sedikit biar tombol kelihatan proses, sekaligus demo LoadingButton.
+    // jeda singkat supaya proses keluar terlihat di tombol
     setLeaving(true)
     setTimeout(() => {
       logout()

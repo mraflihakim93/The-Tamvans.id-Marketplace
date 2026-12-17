@@ -19,7 +19,7 @@ export function applyTheme(theme) {
   try {
     localStorage.setItem(storageKey, theme)
   } catch {
-    // abaikan
+    // penyimpanan tidak penting di sini, aman diabaikan
   }
 }
 

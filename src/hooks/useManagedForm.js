@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 
 // Form dikontrol dengan state biasa:
 // - change: update nilai
-// - touch: tandai kolom sudah disentuh, supaya error muncul setelah user selesai mengetik
+// - touch: tandai kolom yang sudah disentuh, error baru tampil setelahnya
 // - validateAll: tampilkan semua error saat submit
 export function useManagedForm(initial, rules) {
   const [values, setValues] = useState({ ...initial })

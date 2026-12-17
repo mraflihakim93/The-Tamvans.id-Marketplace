@@ -3,7 +3,7 @@ import { request } from './client'
 // Fake Store API itu read-only. Endpoint POST/PUT/DELETE-nya membalas sukses
 // tapi datanya tidak benar-benar disimpan di server.
 // Jadi perubahan (tambah / ubah / hapus) kita catat di localStorage di atas
-// data asli dari API, biar hasil CRUD-nya kelihatan dan tetap awet setelah reload.
+// data asli dari API, supaya hasil CRUD tetap terlihat setelah reload.
 
 const prefix = 'marketplace.overlay.'
 
@@ -66,7 +66,7 @@ export async function queueWrite(kind, { action, id, record }) {
     body: record,
   })
 
-  // DELETE biasanya balas objek barang yang dihapus. Simpan dulu, siapa tahu mau dipulihkan.
+  // DELETE membalas objek yang dihapus; disimpan untuk keperluan pemulihan.
   const entry = { kind, action, id: entryId, record, snapshot: action === 'delete' ? response : undefined }
   saveEntries(kind, [...readEntries(kind), entry])
   return { id: entryId, remote: response }

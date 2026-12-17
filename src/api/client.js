@@ -31,7 +31,7 @@ export function setToken(token) {
     if (token) localStorage.setItem(tokenKey, token)
     else localStorage.removeItem(tokenKey)
   } catch {
-    // mode private / storage penuh, token cuma berlaku di memori sesi ini
+    // private mode atau storage penuh: token hanya berlaku di sesi ini
   }
 }
 
